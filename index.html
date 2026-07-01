@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Jude Apex Hospital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --racing-green: #004225;
+            --pistachio-green: #93C572;
+            --soft-mint: #F4F9F4;
+            --dark-charcoal: #222222;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            font-weight: 300;
+            color: var(--dark-charcoal);
+            background-color: var(--soft-mint);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--racing-green);
+            color: var(--white);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            color: var(--pistachio-green);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+            font-size: 16px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--pistachio-green);
+            color: var(--racing-green);
+        }
+
+        /* Main Content Container */
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            min-height: 70vh;
+        }
+
+        /* Page Sections (Hidden by default, toggled via JS) */
+        .page-section {
+            display: none;
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .page-section.active-section {
+            display: block;
+        }
+
+        h2.section-title {
+            color: var(--racing-green);
+            font-size: 32px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--pistachio-green);
+            padding-bottom: 10px;
+        }
+
+        /* Buttons & Interactive Elements */
+        .btn {
+            display: inline-block;
+            background-color: var(--racing-green);
+            color: var(--white);
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--pistachio-green);
+            color: var(--racing-green);
+        }
+
+        /* Tables Formatting */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 16px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: var(--racing-green);
+            color: var(--white);
+            font-family: 'Oswald', sans-serif;
+            padding: 12px;
+            font-weight: 400;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        table tr:nth-of-type(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* Home Page Layout */
+        .hero-section {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.1));
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .hero-logo {
+            width: 440px;
+            height: auto;
+            margin-bottom: 20px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-section h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        /* Forms styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            font-family: 'Lato', sans-serif;
+            font-size: 16px;
+        }
+
+        .form-group select:focus, .form-group input:focus {
+            outline: none;
+            border-color: var(--racing-green);
+        }
+
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            font-weight: bold;
+            border: 1px solid #c3e6cb;
+        }
+
+        /* Scrollable lists */
+        .scrollable-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #dddddd;
+            padding: 15px;
+            border-radius: 4px;
+            background: #fafafa;
+        }
+
+        .scrollable-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eeeeee;
+            list-style-type: none;
+        }
+
+        .scrollable-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-charcoal);
+            color: var(--white);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <h1>Vasco Health</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a onclick="switchPage('home')" id="nav-home" class="active">Home</a></li>
+                    <li><a onclick="switchPage('doctors')" id="nav-doctors">Doctor Profiles</a></li>
+                    <li><a onclick="switchPage('departments')" id="nav-departments">Departments</a></li>
+                    <li><a onclick="switchPage('appointments')" id="nav-appointments">Appointments</a></li>
+                    <li><a onclick="switchPage('services')" id="nav-services">Patient Services</a></li>
+                    <li><a onclick="switchPage('facilities')" id="nav-facilities">Facilities</a></li>
+                    <li><a onclick="switchPage('contact')" id="nav-contact">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="home" class="page-section active-section">
+            <div class="hero-section">
+                <img src="Vasco.png" alt="Vasco Health logo" class="hero-logo">
+                <h2>Welcome to Vasco Health</h2>
+                <p>A system built on medical integrity, precise execution, and analytical excellence</p>
+                <br>
+                <button class="btn" onclick="switchPage('appointments')">Book An Appointment Online</button>
+            </div>
+            
+            <h3>Quick Links & Overview</h3>
+            <p>Access our portals immediately using the links below:</p>
+            <div class="quick-links">
+                <button class="btn" onclick="switchPage('doctors')">Medical Professionals</button>
+                <button class="btn" onclick="switchPage('departments')">Speciality Departments</button>
+                <button class="btn" onclick="switchPage('services')">Service Excellency</button>
+                <button class="btn" onclick="switchPage('facilities')">Infrastructure</button>
+            </div>
+        </section>
+
+
+        <section id="doctors" class="page-section">
+            <h2 class="section-title">Doctor Profiles</h2>
+            <p>Our hospital houses highly certified specialists. Review our professional staff list below:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Doctor Name</th>
+                        <th>Specialisation</th>
+                        <th>Experience (Years)</th>
+                        <th>Availability</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Dr. Naresh Trehan</td>
+                        <td>General Medicine</td>
+                        <td>51 Years</td>
+                        <td>Mon - Wed</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Vikram Kalra</td>
+                        <td>General Medicine</td>
+                        <td>27 Years</td>
+                        <td>Thu - Sat</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Ruchi Verma</td>
+                        <td>General Medicine</td>
+                        <td>19 Years</td>
+                        <td>Mon - Fri</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Palaniappan Manickam</td>
+                        <td>General Medicine</td>
+                        <td>16 Years</td>
+                        <td>Mon, Wed</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Aditya Gupta</td>
+                        <td>Neurology</td>
+                        <td>27 Years</td>
+                        <td>Tue, Thu</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Suresh Rao Aroor</td>
+                        <td>Neurology</td>
+                        <td>35 Years</td>
+                        <td>Mon - Thu</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Sandeep Vaishya</td>
+                        <td>Neurology</td>
+                        <td>33 Years</td>
+                        <td>Wed, Fri</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Ravinder Gera</td>
+                        <td>ENT (Ear, Nose, Throat)</td>
+                        <td>28 Years</td>
+                        <td>Mon, Wed, Fri</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Archana Chatterjee</td>
+                        <td>Pediatrics</td>
+                        <td>31 Years</td>
+                        <td>Tue, Thu</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Krishna Subramony Iyer</td>
+                        <td>Pediatrics</td>
+                        <td>43 Years</td>
+                        <td>Wed, Fri, Sat</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. M. Akhil Maheshwari</td>
+                        <td>Pediatrics</td>
+                        <td>24 Years</td>
+                        <td>Mon, Tue</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+        <section id="departments" class="page-section">
+            <h2 class="section-title">Department Information</h2>
+            <p>Our medical infrastructure is split into specialized units managed by highly competent clinical staff.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Department</th>
+                        <th>Head of Department (HOD)</th>
+                        <th>Assistant Head</th>
+                        <th>Nursing Staff Count</th>
+                        <th>Support Staff Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>General Medicine</td>
+                        <td>Dr. Naresh Trehan</td>
+                        <td>Dr. Ruchi Verma</td>
+                        <td>38</td>
+                        <td>18</td>
+                    </tr>
+                    <tr>
+                        <td>Neurology</td>
+                        <td>Dr. Aditya Gupta</td>
+                        <td>Dr. Suresh Rao Aroor</td>
+                        <td>16</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>ENT (Ear, Nose, Throat)</td>
+                        <td>Dr. Ravinder Gera</td>
+                        <td>Dr. Timothy Gray</td>
+                        <td>8</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>Pediatrics</td>
+                        <td>Dr. Krishna Subramony Iyer</td>
+                        <td>Dr. M. Akhil Maheshwari</td>
+                        <td>26</td>
+                        <td>12</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+        <section id="appointments" class="page-section">
+            <h2 class="section-title">Appointment Schedules</h2>
+            <p>Select your required medical ecosystem below to populate the list of available practitioners dynamically.</p>
+            
+            <form id="appointmentForm" onsubmit="handleAppointmentSubmit(event)">
+                <div class="form-group">
+                    <label for="deptSelect">Select Department</label>
+                    <select id="deptSelect" onchange="updateDoctors()" required>
+                        <option value="">-- Choose a Department --</option>
+                        <option value="General Medicine">General Medicine</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="ENT">ENT (Ear, Nose, Throat)</option>
+                        <option value="Pediatrics">Pediatrics</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="docSelect">Select Doctor & Specialisation</label>
+                    <select id="docSelect" disabled required>
+                        <option value="">-- Please select a department first --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="slotSelect">Available Time Slot</label>
+                    <select id="slotSelect" required>
+                        <option value="">-- Choose a Slot --</option>
+                        <option value="09:00 AM - 11:00 AM">09:00 AM - 11:00 AM</option>
+                        <option value="11:30 AM - 01:30 PM">11:30 AM - 01:30 PM</option>
+                        <option value="03:00 PM - 05:00 PM">03:00 PM - 05:00 PM</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="patientName">Patient Full Name</label>
+                    <input type="text" id="patientName" placeholder="Enter your full legal name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="patientPhone">Phone Number</label>
+                    <input type="tel" id="patientPhone" placeholder="Enter contact number" required>
+                </div>
+
+                <button type="submit" class="btn">Confirm Appointment</button>
+            </form>
+
+            <div id="successBox" class="success-message">
+                Appointment has been scheduled successfully.
+            </div>
+        </section>
+
+
+        <section id="services" class="page-section">
+            <h2 class="section-title">Patient Services</h2>
+            <p>Our institution offers dedicated treatment plans customized to provide complete physiological rehabilitation.</p>
+            
+            <div class="scrollable-list">
+                <ul>
+                    <li><strong>Outpatient Clinical Care (OPD):</strong> Daily diagnostic screenings, consultations, and quick medical evaluations.</li>
+                    <li><strong>Inpatient Care & Ward Management:</strong> 24/7 dedicated monitoring across economy, semi-private, private, and deluxe isolation suites.</li>
+                    <li><strong>Emergency and Critical Care Medicine:</strong> Level-1 continuous trauma response, triage, and immediate resuscitation setups.</li>
+                    <li><strong>Comprehensive Preventive Health Audits:</strong> Executive wellness checks, metabolic panels, and age-specific diagnostic packages.</li>
+                    <li><strong>Advanced Day Care Surgery Unit:</strong> Minimally invasive procedures requiring less than 24 hours of post-operative institutionalization.</li>
+                    <li><strong>Neurological Rehabilitation Workflows:</strong> Post-stroke, traumatic brain injury, and spinal injury physical therapy regimens.</li>
+                    <li><strong>Neonatal Intensive Care (NICU):</strong> Level-III infrastructure specializing in preterm infants and critical neonatal physiology.</li>
+                    <li><strong>Pediatric Immunization & Growth Tracking:</strong> Complete healthcare maps, neuro-developmental charting, and preventative vaccination frameworks.</li>
+                    <li><strong>Advanced Audiometry & Vestibular Screening:</strong> Focused evaluation of inner ear structures, balance pathways, and acoustic rehabilitation.</li>
+                    <li><strong>Micro-Endoscopic ENT Procedures:</strong> Outpatient vocal cord evaluations, nasal polyp extractions, and sinonasal clearings.</li>
+                    <li><strong>Chronic Disease Management & Care Pathways:</strong> Disciplined therapeutic strategies for hypertension, brittle diabetes, and ischemic heart disease.</li>
+                    <li><strong>Advanced Radiotherapy & Medical Oncology:</strong> Targeted chemotherapeutic infusions and outpatient biological therapy delivery systems.</li>
+                    <li><strong>Interventional Radiology & Pain Management:</strong> Image-guided nerve blocks, precise epidural placement, and targeted vascular therapeutics.</li>
+                    <li><strong>Dialysis & Renal Care Services:</strong> Round-the-clock hemodialysis and peritoneal dialysis setups for chronic kidney disease profiles.</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <section id="facilities" class="page-section">
+            <h2 class="section-title">Medical Facilities</h2>
+            <p>We pride ourselves on adopting advanced modern machinery, diagnostic setups, and specialized foreign treatment options.</p>
+            
+            <h3>Advanced Diagnostic Machines</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Machine Asset Name</th>
+                        <th>Purpose / Utility</th>
+                        <th>Origin Country / Tech Source</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>3-Tesla Digital MRI Scanner</td>
+                        <td>High-definition structural brain and body imaging</td>
+                        <td>Germany</td>
+                    </tr>
+                    <tr>
+                        <td>256-Slice Ultra-Fast CT System</td>
+                        <td>Rapid cardiovascular and lung structural analysis</td>
+                        <td>Japan</td>
+                    </tr>
+                    <tr>
+                        <td>CyberKnife Robotic Radiosurgery</td>
+                        <td>Non-invasive treatment targeting precise body tumors</td>
+                        <td>United States</td>
+                    </tr>
+                    <tr>
+                        <td>Phonak Audiology Screening Array</td>
+                        <td>Comprehensive interior ear canal evaluations</td>
+                        <td>Switzerland</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>International & Foreign Treatments Offered</h3>
+            <div class="scrollable-list">
+                <ul>
+                    <li><strong>Focused Ultrasound Neuro-Modulation:</strong> Non-invasive tremor treatment integrated through international collaborations.</li>
+                    <li><strong>Endoscopic Minimally Invasive Cranial Surgery:</strong> Specialized operational methods using European micro-instrumentation.</li>
+                    <li><strong>Regenerative Pediatric Biological Therapies:</strong> Approved international collaborative frameworks for juvenile growth conditions.</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <section id="contact" class="page-section">
+            <h2 class="section-title">Contact Details</h2>
+            <p>Reach out directly to our administrative hub for questions, records access, or emergency escalations.</p>
+            
+            <table>
+                <tr>
+                    <td><strong>Central Address:</strong></td>
+                    <td>Vasco Health, 142/A, National Highway 66, Baikampady, Mangaluru, Karnataka, 575011, India</td>
+                </tr>
+                <tr>
+                    <td><strong>Emergency Trauma Helpline:</strong></td>
+                    <td>+91 824 555 0192 (Available 24 Hours / Dedicated Landline)</td>
+                </tr>
+                <tr>
+                    <td><strong>General Inquiries / Appointments:</strong></td>
+                    <td>+91 98450 11234 / +91 98450 11235 (Mon - Sat, 8 AM - 8 PM)</td>
+                </tr>
+                <tr>
+                    <td><strong>Central Fax Line:</strong></td>
+                    <td>+91 824 555 0199</td>
+                </tr>
+                <tr>
+                    <td><strong>Administrative Email Registry:</strong></td>
+                    <td>communications@vascohealth.in</td>
+                </tr>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Vasco Health Group. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Dictionary pairing doctors with departments
+        const doctorData = {
+            "General Medicine": [
+                "Dr. Naresh Trehan (51 Yrs Exp)",
+                "Dr. Vikram Kalra (27 Yrs Exp)",
+                "Dr. Ruchi Verma (19 Yrs Exp)",
+                "Dr. Palaniappan Manickam (16 Yrs Exp)"
+            ],
+            "Neurology": [
+                "Dr. Aditya Gupta (27 Yrs Exp)",
+                "Dr. Suresh Rao Aroor (35 Yrs Exp)",
+                "Dr. Sandeep Vaishya (33 Yrs Exp)"
+            ],
+            "ENT": [
+                "Dr. Ravinder Gera (28 Yrs Exp)"
+            ],
+            "Pediatrics": [
+                "Dr. Archana Chatterjee (31 Yrs Exp)",
+                "Dr. Krishna Subramony Iyer (43 Yrs Exp)",
+                "Dr. M. Akhil Maheshwari (24 Yrs Exp)"
+            ]
+        };
+
+        // 1. Interactive Page Swapping
+        function switchPage(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.remove('active-section'));
+            
+            // Remove active style from navbar links
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            // Show current section
+            document.getElementById(sectionId).classList.add('active-section');
+            
+            // Highlight current navbar option
+            document.getElementById('nav-' + sectionId).classList.add('active');
+
+            // Reset appointment form messages if returning to form
+            if(sectionId !== 'appointments') {
+                document.getElementById('successBox').style.display = "none";
+            }
+            
+            // Auto-scroll window to top on page load swap
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // 2. Cascading Appointment Form Selection Logic
+        function updateDoctors() {
+            const deptSelect = document.getElementById('deptSelect');
+            const docSelect = document.getElementById('docSelect');
+            const selectedDept = deptSelect.value;
+
+            // Reset current doctor selection dropdown
+            docSelect.innerHTML = "";
+
+            if (selectedDept === "" || !doctorData[selectedDept]) {
+                docSelect.disabled = true;
+                const opt = document.createElement('option');
+                opt.value = "";
+                opt.textContent = "-- Please select a department first --";
+                docSelect.appendChild(opt);
+                return;
+            }
+
+            // Enable select menu and fill valid matching entries
+            docSelect.disabled = false;
+            const defaultOpt = document.createElement('option');
+            defaultOpt.value = "";
+            defaultOpt.textContent = "-- Choose a Doctor --";
+            docSelect.appendChild(defaultOpt);
+
+            doctorData[selectedDept].forEach(docName => {
+                const opt = document.createElement('option');
+                opt.value = docName;
+                opt.textContent = docName;
+                docSelect.appendChild(opt);
+            });
+        }
+
+        // 3. Form Submission Handling
+        function handleAppointmentSubmit(event) {
+            event.preventDefault(); // Stop standard browser page-reload behavior
+            
+            // Display clean confirmation alert message box
+            const successBox = document.getElementById('successBox');
+            successBox.style.display = "block";
+            
+            // Clear input metrics
+            document.getElementById('appointmentForm').reset();
+            document.getElementById('docSelect').disabled = true;
+            document.getElementById('docSelect').innerHTML = '<option value="">-- Please select a department first --</option>';
+        }
+    </script>
+</body>
+</html>
